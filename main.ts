@@ -6,8 +6,10 @@ const LINE =
   "3 A.M. status page: production is down, on-call is awake and rolling back Friday's deploy — your data's safe, our sleep isn't.";
 
 function validate(line: string): void {
-  if (line.length < 1 || line.length > 140) {
-    throw new Error(`line must be 1-140 characters, got ${line.length}`);
+  // Count per code point so non-BMP characters count as one character.
+  const charCount = [...line].length;
+  if (charCount < 1 || charCount > 140) {
+    throw new Error(`line must be 1-140 characters, got ${charCount}`);
   }
   if (line.includes("\n") || line.includes("\r")) {
     throw new Error("line must be a single line");
